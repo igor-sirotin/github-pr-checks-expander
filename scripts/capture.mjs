@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Captures the merge box of a real PR with and without the extension, for docs and the store.
 // Pick an open PR with many checks (more than ~6). Needs network access to github.com.
 // Usage: node scripts/capture.mjs <pr-url>   -> docs/before.png, docs/after.png
