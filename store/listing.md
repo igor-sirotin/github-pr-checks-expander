@@ -37,7 +37,7 @@ Open source: https://github.com/igor-sirotin/github-pr-checks-expander
 **Screenshots (1280×800):** `store/out/screenshot-1.png`, `store/out/screenshot-2.png`. Capture first with
 `node scripts/capture.mjs <pr-url>` (a PR with many checks; needs github.com access), then `npm run store:assets`.
 **Small promo tile (440×280):** `store/out/promo-440x280.png`
-**Homepage URL:** https://igorsirotin.dev/extensions/github-pr-checks-expander/
+**Homepage URL:** https://igorsirotin.dev/projects/github-pr-checks-expander/
 **Support URL:** https://github.com/igor-sirotin/github-pr-checks-expander/issues
 
 ## Privacy tab
@@ -52,7 +52,7 @@ Remove the height limit on the checks list in GitHub pull requests so every CI j
 
 **Data usage:** Nothing collected. Certify all three statements.
 
-**Privacy policy URL:** https://igorsirotin.dev/extensions/github-pr-checks-expander/privacy/
+**Privacy policy URL:** https://igorsirotin.dev/projects/github-pr-checks-expander/privacy/
 
 ## Distribution tab
 

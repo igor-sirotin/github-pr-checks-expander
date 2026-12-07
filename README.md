@@ -18,7 +18,7 @@ Collapsing a section via its header still works.
 
 **Chrome / Edge / Brave**
 
-From the Chrome Web Store (link on [igorsirotin.dev/extensions/github-pr-checks-expander](https://igorsirotin.dev/extensions/github-pr-checks-expander/) once it is published), or unpacked:
+From the Chrome Web Store (link on [igorsirotin.dev/projects/github-pr-checks-expander](https://igorsirotin.dev/projects/github-pr-checks-expander/) once it is published), or unpacked:
 
 1. Open `chrome://extensions` and enable *Developer mode*.
 2. Click *Load unpacked* and select this directory.
