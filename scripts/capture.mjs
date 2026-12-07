@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Captures the merge box of a real PR with and without the extension, for docs and the store.
 // Pick an open PR with more than ~6 checks. Needs network access to github.com.
 // A very long checks list is cut at MAX_HEIGHT CSS px (default 900) so it stays readable in a store image.
