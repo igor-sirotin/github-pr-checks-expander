@@ -34,7 +34,8 @@ Open source: https://github.com/igor-sirotin/github-pr-checks-expander
 **Category:** Developer Tools
 **Language:** English
 **Icon:** `icons/icon128.png`
-**Screenshots (1280×800):** `store/out/screenshot-1.png`, `store/out/screenshot-2.png`. Capture first with
+**Screenshots (1280×800):** `store/out/screenshot-1.png`, `store/out/screenshot-2.png`. Find a PR with
+`scripts/find-pr.sh` (12–30 checks, at least one failing), capture with
 `node scripts/capture.mjs <pr-url>` (a PR with many checks; needs github.com access), then `npm run store:assets`.
 **Small promo tile (440×280):** `store/out/promo-440x280.png`
 **Homepage URL:** https://igorsirotin.dev/projects/github-pr-checks-expander/
