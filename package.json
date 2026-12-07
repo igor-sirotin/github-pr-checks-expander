@@ -1,0 +1,13 @@
+{
+  "name": "github-pr-checks-expander",
+  "version": "1.0.2",
+  "description": "Browser extension: every CI job in a GitHub PR's checks list, no inner scrollbar",
+  "private": true,
+  "scripts": {
+    "package": "node scripts/package.mjs",
+    "store:assets": "node scripts/store-assets.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
