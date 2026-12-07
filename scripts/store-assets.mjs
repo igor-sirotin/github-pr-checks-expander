@@ -51,19 +51,37 @@ await render(
   440, 280, 'store/out/promo-440x280.png',
 );
 
+// PNG width/height from the IHDR chunk.
+const pngSize = (p) => {
+  const b = readFileSync(r(p));
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+};
+
+// Screenshots: 1280x800 is the store's maximum, so show captures at their CSS size (pixels / scale)
+// and only shrink them when they don't fit. layout "side" puts the caption left of a tall image;
+// "stacked" (default) puts it above a wide one.
 for (const [i, s] of cfg.screenshots.entries()) {
   if (!existsSync(r(s.image))) {
     console.warn(`skipped screenshot-${i + 1}: ${s.image} not found`);
     continue;
   }
+  const side = s.layout === 'side';
+  const scale = s.scale ?? 1;
+  const { w, h } = pngSize(s.image);
+  const [maxW, maxH] = side ? [728, 720] : [1120, 560];
+  const fit = Math.min(1, maxW / (w / scale), maxH / (h / scale));
+  const [iw, ih] = [Math.round((w / scale) * fit), Math.round((h / scale) * fit)];
+  if (fit < 1) console.warn(`screenshot-${i + 1}: ${s.image} shrunk to ${Math.round(fit * 100)}%`);
   await render(
     `<style>${fonts}
-      body { width: 1280px; height: 800px; background: #f5f5f5; display: flex; flex-direction: column;
-             align-items: center; justify-content: center; gap: 40px; padding: 48px; }
-      h1 { font: 400 44px/1.1 'Instrument Serif'; color: #0a0a0a; letter-spacing: -0.01em; text-align: center; }
-      img { max-width: 1120px; max-height: 560px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+      body { width: 1280px; height: 800px; background: #f5f5f5; display: flex; align-items: center;
+             justify-content: center; padding: 40px 48px;
+             flex-direction: ${side ? 'row' : 'column'}; gap: ${side ? 56 : 40}px; }
+      h1 { font: 400 44px/1.1 'Instrument Serif'; color: #0a0a0a; letter-spacing: -0.01em;
+           text-align: ${side ? 'left' : 'center'}; ${side ? 'width: 360px; flex: none;' : ''} }
+      img { display: block; flex: none; }
     </style>
-    <body><h1>${esc(s.caption)}</h1><img src="${dataUrl(s.image, 'image/png')}"></body>`,
+    <body><h1>${esc(s.caption)}</h1><img width="${iw}" height="${ih}" src="${dataUrl(s.image, 'image/png')}"></body>`,
     1280, 800, `store/out/screenshot-${i + 1}.png`,
   );
 }

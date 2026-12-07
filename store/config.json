@@ -2,7 +2,17 @@
   "name": "GitHub PR Checks Expander",
   "tagline": "Every CI job at once, no inner scrollbar",
   "screenshots": [
-    { "image": "docs/after.png", "caption": "Every check in the merge box, no inner scrollbar" },
-    { "image": "docs/before.png", "caption": "Without it: about five rows and a scrollbar" }
+    {
+      "image": "docs/after.png",
+      "caption": "Every check in the merge box, no inner scrollbar",
+      "scale": 2,
+      "layout": "side"
+    },
+    {
+      "image": "docs/before.png",
+      "caption": "Without it: about five rows and a scrollbar",
+      "scale": 2,
+      "layout": "side"
+    }
   ]
 }

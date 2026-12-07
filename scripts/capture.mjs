@@ -66,7 +66,26 @@ for (const [name, withExt] of [['before', false], ['after', true]]) {
   // Let the checks list finish loading and the stylesheet apply.
   await page.waitForLoadState('networkidle').catch(() => {});
   await box.scrollIntoViewIfNeeded();
-  await box.screenshot({ path: path.join(root, 'docs', `${name}.png`) });
+  // The merge box element also holds the timeline gutter (status badge and the green line
+  // left of the card). Clip to the card itself: the largest descendant with a border on all sides.
+  const clip = await box.evaluate((el) => {
+    const bordered = (e) => {
+      const s = getComputedStyle(e);
+      return ['Top', 'Right', 'Bottom', 'Left'].every(
+        (k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none',
+      );
+    };
+    let best = null;
+    let bestArea = 0;
+    for (const e of [el, ...el.querySelectorAll('*')]) {
+      if (!bordered(e)) continue;
+      const r = e.getBoundingClientRect();
+      if (r.width * r.height > bestArea) { best = r; bestArea = r.width * r.height; }
+    }
+    const r = best ?? el.getBoundingClientRect();
+    return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height };
+  });
+  await page.screenshot({ path: path.join(root, 'docs', `${name}.png`), fullPage: true, clip });
   console.log(`docs/${name}.png`);
   await ctx.close();
 }
