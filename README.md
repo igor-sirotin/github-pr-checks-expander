@@ -2,6 +2,8 @@
 
 A tiny browser extension that removes the height cap on the checks list in a GitHub pull request's merge box, so every CI job is visible at once instead of ~5 rows behind an inner scrollbar.
 
+![A pull request's merge box with all 12 checks listed](docs/checks.png)
+
 It is a single CSS file, with no JavaScript and no permissions beyond injecting that stylesheet on `github.com`.
 
 ## What it changes
@@ -18,7 +20,9 @@ Collapsing a section via its header still works.
 
 **Chrome / Edge / Brave**
 
-From the Chrome Web Store (link on [igorsirotin.dev/projects/github-pr-checks-expander](https://igorsirotin.dev/projects/github-pr-checks-expander/) once it is published), or unpacked:
+From the [Chrome Web Store](https://chromewebstore.google.com/detail/iijhpknndjnnoikhfpfcpnaidfnhoijm).
+
+To run it from source instead:
 
 1. Open `chrome://extensions` and enable *Developer mode*.
 2. Click *Load unpacked* and select this directory.
@@ -48,3 +52,4 @@ GitHub's React UI uses hashed CSS module class names. Their format has changed b
 
 Store listing text and privacy answers live in [`store/listing.md`](store/listing.md). Icons and store
 images: `npm run store:assets`; screenshots of a real PR: `node scripts/capture.mjs <pr-url>`.
+Privacy policy: [igorsirotin.dev/projects/github-pr-checks-expander/privacy](https://igorsirotin.dev/projects/github-pr-checks-expander/privacy/).
