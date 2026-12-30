@@ -28,6 +28,8 @@ This extension removes that cap, so every check is visible at once.
 
 It is a single CSS file. No JavaScript, no permissions beyond adding that stylesheet to github.com, no data collected.
 
+An independent project, not affiliated with or endorsed by GitHub.
+
 Open source: https://github.com/igor-sirotin/github-pr-checks-expander
 ```
 
