@@ -53,3 +53,7 @@ GitHub's React UI uses hashed CSS module class names. Their format has changed b
 Store listing text and privacy answers live in [`store/listing.md`](store/listing.md). Icons and store
 images: `npm run store:assets`; screenshots of a real PR: `node scripts/capture.mjs <pr-url>`.
 Privacy policy: [igorsirotin.dev/projects/github-pr-checks-expander/privacy](https://igorsirotin.dev/projects/github-pr-checks-expander/privacy/).
+
+## License
+
+[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1.
