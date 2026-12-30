@@ -3,6 +3,7 @@
   "version": "1.0.2",
   "description": "Browser extension: every CI job in a GitHub PR's checks list, no inner scrollbar",
   "private": true,
+  "license": "Apache-2.0",
   "scripts": {
     "package": "node scripts/package.mjs",
     "store:assets": "node scripts/store-assets.mjs"
