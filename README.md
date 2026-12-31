@@ -56,4 +56,6 @@ Privacy policy: [igorsirotin.dev/projects/github-pr-checks-expander/privacy](htt
 
 ## License
 
-[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1.
+[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License 1.1, see [`store/fonts`](store/fonts).
+
+Not affiliated with, endorsed by or connected to GitHub. GitHub is a trademark of GitHub, Inc.
